@@ -18,7 +18,7 @@ img_pub = node.create_publisher(Image, "mono_left", QoSProfile(depth=1, reliabil
 qos = QoSProfile(depth=5, reliability=QoSReliabilityPolicy.BEST_EFFORT, durability=QoSDurabilityPolicy.VOLATILE)
 img_sub = Subscriber(node, Image, "mono_left_unsync", qos_profile=qos)
 cam_sync_sub = Subscriber(node, Image, "cam_sync", qos_profile=qos)
-time_sync = ApproximateTimeSynchronizer([img_sub, cam_sync_sub], 10, 0.002)
+time_sync = ApproximateTimeSynchronizer([img_sub, cam_sync_sub], 10, 0.01)
 time_sync.registerCallback(time_sync_callback)
 
 print("start")
